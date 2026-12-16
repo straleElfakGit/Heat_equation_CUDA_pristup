@@ -87,6 +87,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <CudaCompile Include="src\Core\Kernels\JednostavanKernel.cu" />
+    <CudaCompile Include="src\Core\Kernels\JednostavniKernelSaPromenljivimBlokovima.cu" />
     <CudaCompile Include="src\Core\Kernels\KernelBezPreklapanja.cu" />
     <CudaCompile Include="src\Core\Kernels\KerneliSaDinamickomDeljenomMemorijom\DKernelBezPreklapanja.cu" />
     <CudaCompile Include="src\Core\Kernels\KerneliSaDinamickomDeljenomMemorijom\DKernelSaPreklapanjem.cu" />
@@ -96,6 +97,7 @@
   <ItemGroup>
     <ClInclude Include="src\Core\HeatSimulator.h" />
     <ClInclude Include="src\Core\Kernels\JednostavanKernel.cuh" />
+    <ClInclude Include="src\Core\Kernels\JednostavanKernelSaPromenljivimBlokovima.cuh" />
     <ClInclude Include="src\Core\Kernels\Kernel.cuh" />
     <ClInclude Include="src\Core\Kernels\KernelBezPreklapanja.cuh" />
     <ClInclude Include="src\Core\Kernels\KerneliSaDinamickomDeljenomMemorijom\DKernelBezPreklapanja.cuh" />

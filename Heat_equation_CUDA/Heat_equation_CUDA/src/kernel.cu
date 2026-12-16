@@ -4,6 +4,7 @@
 #include "Kernels/JednostavanKernel.cuh"
 #include "Kernels/KerneliSaDinamickomDeljenomMemorijom/DKernelSaPoklapanjem.cuh"
 #include "Kernels/KerneliSaDinamickomDeljenomMemorijom/DKernelBezPreklapanja.cuh"
+#include "Kernels/JednostavanKernelSaPromenljivimBlokovima.cuh"
 #include "HeatSimulator.h"
 #include "ImageIO.h"
 #include "FileManager.h"
@@ -20,8 +21,9 @@ void simulateHeatPropagation(int nx, int ny, float a, float dx, float dy, int nu
 
 	//MatrixGenerator::generateRandom(h_Un, nx, ny, 4.0f, 65.0f);
 
-	DKernelSaPreklapanjem kernel(nx, ny);
+	//DKernelBezPreklapanja kernel(nx, ny, dim3(32, 8));
 	//JednostavanKernel kernel(nx, ny);
+	JednostavanKernelSaPromenljivimBlokovima kernel(nx, ny, dim3(32, 8));
 	HeatSimulation simulator(nx, ny, a, dx, dy, h_Un, kernel);
 
 	using clock_t_ = std::chrono::high_resolution_clock;
